@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Nayan Mathur | Portfolio</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- ICONS -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f7f8fc;
+      color:#111827;
+      overflow-x:hidden;
+    }
+
+    section{
+  padding:80px 8%;
+  position:relative;
+}
+
+    a{
+      text-decoration:none;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    .gradient-text{
+      background:linear-gradient(90deg,#7c3aed,#06b6d4);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    /* CUSTOM CURSOR */
+
+    .cursor-glow{
+      width:350px;
+      height:350px;
+      background:radial-gradient(circle,#7c3aed30 0%,transparent 70%);
+      position:fixed;
+      pointer-events:none;
+      border-radius:50%;
+      z-index:-1;
+      transform:translate(-50%,-50%);
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      padding:22px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+      backdrop-filter:blur(15px);
+      background:rgba(255,255,255,.65);
+      border-bottom:1px solid rgba(255,255,255,.4);
+    }
+
+    .logo{
+      font-size:1.7rem;
+      font-weight:800;
+      color:#7c3aed;
+    }
+
+    nav ul{
+      display:flex;
+      gap:35px;
+    }
+
+    nav ul li a{
+      color:#374151;
+      font-weight:500;
+      transition:.3s;
+    }
+
+    nav ul li a:hover{
+      color:#7c3aed;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:600px;
+      height:600px;
+      background:#7c3aed;
+      filter:blur(160px);
+      opacity:.15;
+      top:-200px;
+      left:-150px;
+    }
+
+    .hero::after{
+      content:'';
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:#06b6d4;
+      filter:blur(160px);
+      opacity:.15;
+      bottom:-200px;
+      right:-150px;
+    }
+
+    .hero-left{
+      width:55%;
+      z-index:2;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:12px 22px;
+      border-radius:40px;
+      background:white;
+      box-shadow:0 10px 40px rgba(0,0,0,.06);
+      color:#7c3aed;
+      font-weight:600;
+      margin-bottom:20px;
+      margin-top: 30px;
+    }
+
+    .hero h1{
+      font-size:5rem;
+      line-height:1.1;
+      margin-bottom:25px;
+      font-weight:800;
+    }
+
+    .hero p{
+      color:#6b7280;
+      line-height:1.9;
+      margin-bottom:35px;
+      max-width:650px;
+      font-size:1.05rem;
+    }
+
+    .buttons{
+      display:flex;
+      gap:20px;
+    }
+
+    .btn{
+      padding:16px 30px;
+      border-radius:15px;
+      font-weight:600;
+      transition:.4s;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,#7c3aed,#06b6d4);
+      color:white;
+      box-shadow:0 15px 40px rgba(124,58,237,.25);
+    }
+
+    .btn-secondary{
+      background:white;
+      color:#111827;
+      border:1px solid #e5e7eb;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+    }
+
+    .main-name{
+  font-size:5.5rem;
+  font-weight:900;
+  display:block;
+  margin:10px 0;
+  color:#111827;
+  line-height:1;
+  letter-spacing:-3px;
+}
+
+.gradient-text{
+  background:linear-gradient(90deg,#7c3aed,#06b6d4);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+    /* HERO RIGHT */
+
+    .hero-right{
+      width:40%;
+      position:relative;
+      display:flex;
+      justify-content:center;
+      z-index:2;
+    }
+
+    .hero-circle{
+      width:380px;
+      height:380px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#7c3aed,#06b6d4);
+      padding:8px;
+    }
+
+    .hero-inner{
+      width:100%;
+      height:100%;
+      background:#fff;
+      border-radius:50%;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .hero-inner img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    @keyframes rotate{
+      100%{
+        transform:rotate(360deg);
+      }
+    }
+
+    /* FLOATING TECH */
+
+    .floating-tech{
+      position:absolute;
+      background:white;
+      padding:15px 22px;
+      border-radius:20px;
+      box-shadow:0 15px 40px rgba(0,0,0,.08);
+      font-weight:600;
+      animation:float 4s ease-in-out infinite;
+    }
+
+    .tech1{
+      top:10%;
+      left:-5%;
+    }
+
+    .tech2{
+      bottom:10%;
+      right:-5%;
+      animation-delay:1s;
+    }
+
+    .tech3{
+      top:55%;
+      left:-15%;
+      animation-delay:2s;
+    }
+
+    @keyframes float{
+      50%{
+        transform:translateY(-15px);
+      }
+    }
+
+    /* SECTION TITLE */
+
+    
+.section-title{
+  margin-bottom:25px;
+}
+
+.section-title h2{
+  font-size:2.6rem;
+  margin-top:10px;
+}
+    .section-title span{
+      color:#7c3aed;
+      font-weight:700;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      font-size:.9rem;
+    }
+
+  
+
+    /* ABOUT */
+
+    .about{
+      display:grid;
+      grid-template-columns:1.2fr 1fr;
+      gap:70px;
+      align-items:center;
+    }
+
+    .about-content p{
+      line-height:2;
+      color:#6b7280;
+      margin-bottom:25px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:25px;
+    }
+
+    .stat-box{
+      padding:40px;
+      background:white;
+      border-radius:25px;
+      box-shadow:0 15px 40px rgba(0,0,0,.05);
+      transition:.4s;
+    }
+
+    .stat-box:hover{
+      transform:translateY(-10px);
+    }
+
+    .stat-box h3{
+      font-size:3rem;
+      color:#7c3aed;
+      margin-bottom:10px;
+    }
+
+    /* EDUCATION TIMELINE */
+
+    .timeline{
+  position:relative;
+  margin-top:10px;
+}
+
+.timeline::before{
+  content:'';
+  position:absolute;
+  left:20px;
+  top:0;
+  width:3px;
+  height:100%;
+  background:linear-gradient(#7c3aed,#06b6d4);
+}
+
+.timeline-item{
+  width:100%;
+  padding-left:70px;
+  margin-bottom:10px;
+  position:relative;
+}
+
+.timeline-item::before{
+  content:'';
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:#7c3aed;
+  border-radius:50%;
+  left:12px;
+  top:35px;
+}
+
+.timeline-item:nth-child(odd),
+.timeline-item:nth-child(even){
+  left:0;
+  text-align:left;
+}
+
+.timeline-content{
+  background:white;
+  padding:28px;
+  border-radius:22px;
+  box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.timeline-content h3{
+  margin:10px 0;
+}
+
+.timeline-content p{
+  line-height:1.7;
+}
+
+    /* SKILLS */
+
+    .skills-wrapper{
+      overflow:hidden;
+      white-space:nowrap;
+      margin-top:20px;
+    }
+
+    .skills-track{
+      display:inline-flex;
+      gap:25px;
+      animation:marquee 18s linear infinite;
+    }
+
+    .skill-pill{
+      padding:18px 35px;
+      background:white;
+      border-radius:50px;
+      box-shadow:0 10px 30px rgba(0,0,0,.05);
+      font-weight:600;
+    }
+
+    @keyframes marquee{
+      100%{
+        transform:translateX(-50%);
+      }
+    }
+
+    /* FEATURED PROJECT */
+ .featured-project{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+      align-items:center;
+      margin-bottom:80px;
+    }
+
+    .featured-project.reverse{
+      direction:rtl;
+    }
+
+    .featured-project.reverse .project-text{
+      direction:ltr;
+    }
+
+    .project-image{
+      overflow:hidden;
+      height:270px;
+      border-radius:30px;
+      box-shadow:0 20px 30px rgba(0,0,0,.08);
+    }
+
+    .project-image img{
+      width:100%;
+      display:block;
+      transition:.5s;
+    }
+
+    .project-image:hover img{
+      transform:scale(1.05);
+    }
+
+    .project-text h3{
+      font-size:2.3rem;
+      margin-bottom:20px;
+    }
+
+    .project-text p{
+      color:#6b7280;
+      line-height:2;
+      margin-bottom:30px;
+    }
+
+    .tech-stack{
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      margin-bottom:30px;
+    }
+
+    .tech-stack span{
+      padding:10px 18px;
+      border-radius:40px;
+      background:#eef2ff;
+      color:#7c3aed;
+      font-weight:600;
+    }
+
+    
+    .project-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+  margin-top:40px;
+}
+
+.project-box{
+  background:white;
+  padding:30px;
+  border-radius:25px;
+  transition:.4s;
+  box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.project-box:hover{
+  transform:translateY(-10px);
+}
+
+.project-box h3{
+  margin-bottom:15px;
+}
+
+.project-box p{
+  color:#6b7280;
+  line-height:1.7;
+}
+
+/* ========================= */
+/* 8. FEATURED PROJECT SPACING FIX */
+/* ========================= */
+
+.featured-project{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+  margin-bottom:70px;
+}
+
+    /* LEADERSHIP */
+
+    .leadership{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:30px;
+    }
+
+    .lead-card{
+      background:white;
+      padding:40px;
+      border-radius:30px;
+      text-align:center;
+      box-shadow:0 15px 40px rgba(0,0,0,.05);
+    }
+
+    .lead-card h2{
+      font-size:3rem;
+      color:#7c3aed;
+      margin-bottom:15px;
+    }
+
+    /* CONTACT */
+
+    .contact-wrapper{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  background:white;
+  padding:60px;
+  border-radius:35px;
+  box-shadow:0 15px 40px rgba(0,0,0,.05);
+}
+
+.contact-left span{
+  color:#7c3aed;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.contact-left h2{
+  font-size:3rem;
+  margin:20px 0;
+}
+
+.contact-left p{
+  color:#6b7280;
+  line-height:1.9;
+  margin-bottom:35px;
+}
+
+.contact-socials{
+  display:flex;
+  gap:20px;
+}
+
+.contact-socials a{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:#f3f4f6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#7c3aed;
+  font-size:1.3rem;
+  transition:.4s;
+}
+
+.contact-socials a:hover{
+  transform:translateY(-8px);
+  background:linear-gradient(135deg,#7c3aed,#06b6d4);
+  color:white;
+}
+
+.contact-form form{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  padding:18px;
+  border:none;
+  background:#f3f4f6;
+  border-radius:15px;
+  font-family:'Inter',sans-serif;
+  outline:none;
+}
+
+.contact-form button{
+  padding:18px;
+  border:none;
+  border-radius:15px;
+  background:linear-gradient(135deg,#7c3aed,#06b6d4);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.contact-form button:hover{
+  transform:translateY(-5px);
+}
+
+
+    footer{
+      padding:40px;
+      text-align:center;
+      color:#6b7280;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1100px){
+
+      .hero,
+      .about,
+      .featured-project{
+        grid-template-columns:1fr;
+        display:grid;
+      }
+
+      .hero-left,
+      .hero-right{
+        width:100%;
+      }
+
+      .hero h1{
+        font-size:4rem;
+      }
+
+      .timeline::before{
+        left:0;
+      }
+
+      .timeline-item{
+        width:100%;
+        left:0 !important;
+        text-align:left !important;
+        padding-left:40px;
+      }
+
+      .leadership{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      nav ul{
+        display:none;
+      }
+
+      .hero h1{
+        font-size:3rem;
+      }
+
+      .section-title h2{
+        font-size:2.3rem;
+      }
+
+      .stats,
+      .leadership{
+        grid-template-columns:1fr;
+      }
+
+      .contact{
+        padding:60px 30px;
+      }
+
+    }
+    @media(max-width:900px){
+
+  .contact-wrapper,
+  .featured-project{
+    grid-template-columns:1fr;
+  }
+
+  .main-name{
+    font-size:4rem;
+  }
+
+}
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- CURSOR GLOW -->
+
+  <div class="cursor-glow"></div>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">Nayan Mathur</div>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-left">
+
+      <div class="tag">
+        🚀 Open for Internships & Collaborations
+      </div>
+
+      <h1>
+  Hi, I'm
+  <br>
+
+  <span class="main-name">
+    Nayan Mathur
+  </span>
+
+
+  <span class="gradient-text">
+    Computer Science Engineer
+  </span>
+</h1>
+
+      <p>
+        I'm Nayan Mathur, a Computer Science Engineering student passionate about
+        Web Development, AI Systems, IoT solutions and modern interactive experiences.
+        I love transforming ideas into scalable and visually engaging products.
+      </p>
+
+      <div class="buttons">
+
+        <a href="#projects" class="btn btn-primary">
+          Explore Projects
+        </a>
+
+        <a href="Nayan_Mathur_Resume_Internship.pdf" class="btn btn-secondary">
+          Download Resume
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-right">
+
+      <div class="hero-circle">
+
+        <div class="hero-inner">
+          <img src="Nayan Mathur (1).jpg" alt="">
+        </div>
+
+      </div>
+
+      <div class="floating-tech tech1">⚡ Frontend Dev</div>
+      <div class="floating-tech tech2">🚀 AI Enthusiast</div>
+      <div class="floating-tech tech3">🏆 Event Lead</div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="section-title">
+      <span>ABOUT ME</span>
+      <h2>Developer, Builder & Tech Explorer</h2>
+    </div>
+
+    <div class="about">
+
+      <div class="about-content">
+
+        <p>
+          I specialize in creating interactive web experiences,
+          AI-powered applications and scalable frontend systems.
+          My journey combines development, leadership and innovation.
+        </p>
+
+        <p>
+          From developing official conference platforms to building
+          IoT posture monitoring systems and OCR-based AI solutions,
+          I constantly experiment with technologies that solve real-world problems.
+        </p>
+
+        <p>
+          Alongside development, I actively lead technical events,
+          hackathons and collaborative initiatives that strengthen both
+          technical and management skills.
+        </p>
+
+      </div>
+
+      <div class="stats">
+
+        <div class="stat-box">
+          <h3>10+</h3>
+          <p>Projects Built</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>8.47</h3>
+          <p>Current CGPA</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>5+</h3>
+          <p>Technical Events Led</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>3+</h3>
+          <p>Domains Explored</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EDUCATION -->
+
+  <section id="education">
+
+    <div class="section-title">
+      <span>EDUCATION</span>
+      <h2>Academic Journey</h2>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+
+        <div class="timeline-content">
+
+          <span>2024 – Present</span>
+
+          <h3>B.Tech – Computer Science Engineering</h3>
+
+          <p>
+            Poornima College of Engineering, Jaipur
+            <br>
+            CGPA: 8.47
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="timeline-item">
+
+        <div class="timeline-content">
+
+          <span>2024</span>
+
+          <h3>Senior Secondary – CBSE</h3>
+
+          <p>
+            Khyati World School, Ahmedabad
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="timeline-item">
+
+        <div class="timeline-content">
+
+          <span>2022</span>
+
+          <h3>Secondary – CBSE</h3>
+
+          <p>
+            St. Xavier High School, Vapi
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <div class="section-title">
+      <span>SKILLS</span>
+      <h2>Tech Stack & Tools</h2>
+    </div>
+
+    <div class="skills-wrapper">
+
+      <div class="skills-track">
+
+        <div class="skill-pill">HTML</div>
+        <div class="skill-pill">CSS</div>
+        <div class="skill-pill">JavaScript</div>
+        <div class="skill-pill">Python</div>
+        <div class="skill-pill">Java</div>
+        <div class="skill-pill">C++</div>
+        <div class="skill-pill">Node.js</div>
+        <div class="skill-pill">SQL</div>
+        <div class="skill-pill">OpenCV</div>
+        <div class="skill-pill">GitHub</div>
+        <div class="skill-pill">Streamlit</div>
+        <div class="skill-pill">ESP32</div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+ <section id="projects">
+
+  <div class="section-title">
+    <span>PROJECTS</span>
+    <h2>Projects & Development Work</h2>
+  </div>
+
+  <!-- PROJECT 1 -->
+
+  <div class="featured-project">
+
+    <div class="project-image">
+      <img
+        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+    </div>
+
+    <div class="project-text">
+
+      <h3>PerCAA Conference Website</h3>
+
+      <p>
+        Developed and deployed the official conference website on the college domain,
+        enabling seamless registrations, structured updates and responsive UI.
+      </p>
+
+      <div class="tech-stack">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- PROJECT 2 -->
+
+  <div class="featured-project reverse">
+
+    <div class="project-image">
+      <img
+        src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop">
+    </div>
+
+    <div class="project-text">
+
+      <h3>Smart Posture Guard</h3>
+
+      <p>
+        Developed an IoT-based posture monitoring system using ESP32,
+        IMU, IR and FSR sensors for real-time posture detection.
+      </p>
+
+      <div class="tech-stack">
+        <span>ESP32</span>
+        <span>IoT</span>
+        <span>Sensors</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- PROJECT 3 -->
+
+  <div class="featured-project">
+
+    <div class="project-image">
+      <img
+        src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop">
+    </div>
+
+    <div class="project-text">
+
+      <h3>Image To Text & Voice AI</h3>
+
+      <p>
+        Built an AI-powered OCR and NLP system that converts images into readable
+        text and speech with real-time processing.
+      </p>
+
+      <div class="tech-stack">
+        <span>Python</span>
+        <span>OpenCV</span>
+        <span>NLP</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- PROJECT 4 -->
+
+  <div class="featured-project reverse">
+
+    <div class="project-image">
+      <img
+        src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200&auto=format&fit=crop">
+    </div>
+
+    <div class="project-text">
+
+      <h3>Farmer Ecosystem Platform</h3>
+
+      <p>
+        Designed and optimized a relational database system with
+        interconnected tables, aggregation queries and indexing.
+      </p>
+
+      <div class="tech-stack">
+        <span>SQL</span>
+        <span>DBMS</span>
+        <span>Data Analysis</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- PROJECT GRID -->
+
+  <div class="project-grid">
+
+    <div class="project-box">
+      <h3>ACM Meerut Website</h3>
+      <p>Event showcase platform with clean UI and accessibility.</p>
+    </div>
+
+    <div class="project-box">
+      <h3>Leave Management System</h3>
+      <p>Automated student leave workflow and management system.</p>
+    </div>
+
+    <div class="project-box">
+      <h3>ConstructEase</h3>
+      <p>VR-based construction visualization concept.</p>
+    </div>
+
+    <!-- <div class="project-box">
+      <h3>Java Swing Applications</h3>
+      <p>Desktop GUI projects with CRUD functionality.</p>
+    </div>
+
+    <div class="project-box">
+      <h3>Portfolio UI Experiments</h3>
+      <p>Interactive frontend animation and UI experiments.</p>
+    </div> -->
+
+    <div class="project-box">
+      <h3>Student Management System</h3>
+      <p>Academic database and record management application.</p>
+    </div>
+
+  </div>
+
+</section>
+  <!-- LEADERSHIP -->
+
+  <section id="leadership">
+
+    <div class="section-title">
+      <span>LEADERSHIP</span>
+      <h2>Impact Beyond Development</h2>
+    </div>
+
+    <div class="leadership">
+
+      <div class="lead-card">
+        <h2>500+</h2>
+        <p>Participants Managed</p>
+      </div>
+
+      <div class="lead-card">
+        <h2>5+</h2>
+        <p>Technical Events</p>
+      </div>
+
+      <div class="lead-card">
+        <h2>10+</h2>
+        <p>Projects Delivered</p>
+      </div>
+
+      <div class="lead-card">
+        <h2>3+</h2>
+        <p>Domains Explored</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+  <div class="contact-wrapper">
+
+    <div class="contact-left">
+
+      <span>CONTACT</span>
+
+      <h2>
+        Let's Work Together
+      </h2>
+
+      <p>
+        Open for internships, collaborations, freelance opportunities
+        and innovative technical projects.
+      </p>
+
+      <div class="contact-socials">
+
+        <a href="https://github.com/Nayan2812" target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+
+        <a href="https://linkedin.com/in/nayan-mathur" target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+
+        <a href="mailto:nayanmathur28@email.com">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+
+        <a href="tel:+917041274329">
+          <i class="fa-solid fa-phone"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="contact-form">
+
+      <form>
+
+        <input type="text" placeholder="Your Name" required>
+
+        <input type="email" placeholder="Your Email" required>
+
+        <input type="text" placeholder="Subject">
+
+        <textarea rows="6" placeholder="Your Message"></textarea>
+
+        <button type="submit">
+          Send Message
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Nayan Mathur • Designed & Developed with Creativity
+  </footer>
+
+  <!-- JS -->
+
+  <script>
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // CURSOR GLOW
+
+    const glow = document.querySelector(".cursor-glow");
+
+    document.addEventListener("mousemove",(e)=>{
+
+      glow.style.left = e.clientX + "px";
+      glow.style.top = e.clientY + "px";
+
+    });
+
+    // HERO
+
+    gsap.from(".hero-left",{
+      opacity:0,
+      y:100,
+      duration:1.2
+    });
+
+    gsap.from(".hero-right",{
+      opacity:0,
+      x:100,
+      duration:1.2
+    });
+
+    // REVEAL
+
+    gsap.utils.toArray(`
+      .stat-box,
+      .timeline-item,
+      .featured-project,
+      .mini-project,
+      .lead-card
+    `).forEach((el)=>{
+
+      gsap.from(el,{
+        scrollTrigger:el,
+        opacity:0,
+        y:80,
+        duration:1
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
